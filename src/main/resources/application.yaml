@@ -1,0 +1,26 @@
+server:
+  port: 8082
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: gps-dpu-group
+      auto-offset-reset: earliest
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/gpsdb
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gps_master
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    data:
+      mongodb:
+        uri: mongodb://localhost:27017/gps_tracking
